@@ -11,28 +11,50 @@
 | **ASAS-SN** | All-Sky Automated Survey for Supernovae | 24 robotic 14-cm telescopes worldwide; ~18.5 mag depth; 1000+ SNe discovered |
 | **ATLAS** | Asteroid Terrestrial-impact Last Alert System | Hawaii + South Africa network; 24–48 hr cadence; ATLAS-c (orange) and ATLAS-o (blue) filters |
 | **Gaia** | Global Astrometric Interferometer for Astrophysics | ESA space telescope; full-sky homogeneous coverage; Gaia Science Alerts stream |
-| **LSST** | Legacy Survey of Space and Time | 10-year survey by the Rubin Observatory; ~10 million alerts/night; 6 filters (ugrizy); started Feb 2026 |
-| **VRO** | Vera C. Rubin Observatory | Chilean telescope running LSST; also called "Rubin" |
-| **ZTF** | Zwicky Transient Facility | Palomar Observatory sky survey; public alert stream; 3-band photometry; 24×24 px image stamps; precursor to LSST |
+| **LSST** | Legacy Survey of Space and Time | 10-year time-domain imaging survey run by Rubin Observatory; 6 broad photometric filters (`ugrizy`); produces public alert packets through brokers |
+| **Rubin** | Vera C. Rubin Observatory | The physical observatory/telescope facility in Chile. Rubin runs LSST; it is not itself a broker or label archive |
+| **VRO** | Vera C. Rubin Observatory | Same as Rubin; often used as shorthand in project notes |
+| **ZTF** | Zwicky Transient Facility | Existing Palomar sky survey; public alert stream; g/r/i photometry; image stamps; main precursor dataset for LSST-style transient work |
+
+---
+
+## 🧭 Source Types: What Each Thing Means
+
+| Type | Examples | What it means | What we use it for |
+|---|---|---|---|
+| **Observatory / telescope** | Rubin, Palomar, Gaia, ATLAS, ASAS-SN | Physical instrument or facility that observes the sky | Produces images/measurements |
+| **Survey** | LSST, ZTF, ZTF BTS, ASAS-SN, ATLAS | Observing programme or catalog built from telescope data | Photometric detections, light curves, sometimes labelled catalogs |
+| **Alert stream** | ZTF alerts, LSST alerts | Near-real-time packets for sources that changed brightness or position | Live candidate discovery |
+| **Broker** | ANTARES, ALeRCE, Lasair, Fink | Software system that ingests alert streams, enriches them, crossmatches catalogs, and runs classifiers | Features, scores, filtering, APIs |
+| **Archive / label source** | TNS, WISeREP, OTTER, ZTF BTS | Curated historical database or catalog | Training labels, spectra, validation |
+| **Follow-up programme** | 4MOST/TiDES, SEDM | Telescope programme that observes candidates after discovery | Spectroscopic confirmation |
+
+### Key Distinctions
+
+- **Rubin vs LSST:** Rubin is the observatory; LSST is the 10-year survey Rubin runs.
+- **LSST vs ZTF:** LSST is the new deeper Southern-sky survey; ZTF is the existing Palomar survey and best immediate training/development source.
+- **Survey vs broker:** ZTF/LSST create alerts; ANTARES/ALeRCE/Lasair/Fink process and serve those alerts.
+- **Alert vs label:** An alert says "something changed"; a label says what it was, usually after spectroscopy or expert/catalog classification.
+- **Photometry vs spectroscopy:** Rubin/LSST and ZTF provide photometric time-series data. Confirmed physical classes usually require spectroscopy from TNS/WISeREP-linked follow-up.
 
 ---
 
 ## 🌌 Transient & Object Types
 
-| Acronym | Full Name | Notes |
-|---|---|---|
-| **AGN** | Active Galactic Nucleus | Supermassive black hole actively accreting; major contaminant in transient searches |
-| **AT** | Astronomical Transient | Formal TNS report type for photometric discoveries (before spectroscopic confirmation) |
-| **CV** | Cataclysmic Variable | Binary star system with mass transfer; common contaminant in transient searches |
-| **FRB** | Fast Radio Burst | Millisecond-duration radio transient; TNS now covers these |
-| **GW** | Gravitational Wave | Detected by LIGO/Virgo; LVK events tracked on TNS |
-| **KN** | Kilonova | Optical transient from neutron star merger; Fink has a kilonova science module |
-| **SN** | Supernova | Stellar explosion; plural: SNe |
-| **SN Ia** | Type Ia Supernova | Thermonuclear SN from white dwarf; used as standard candles; primary target of Fink EarlySNIa |
-| **SN IIP** | Type IIP Supernova | Core-collapse SN with hydrogen envelope and plateau lightcurve; e.g. SN 2024jlf (BTSbot-nearby) |
-| **SLSN** | Superluminous Supernova | 10–100× brighter than normal SNe; hydrogen-poor variant = SLSN-I; primary target of NEEDLE and NOMAI |
-| **SLSN-I** | Superluminous Supernova Type I | Hydrogen-poor SLSN; targeted by NEEDLE classifier |
-| **TDE** | Tidal Disruption Event | Star torn apart by a supermassive black hole; rare, luminous flare; targeted by NEEDLE and Fink TDE module |
+| Acronym    | Full Name                      | Notes                                                                                                      |
+| ---------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| **AGN**    | Active Galactic Nucleus        | Supermassive black hole actively accreting; major contaminant in transient searches                        |
+| **AT**     | Astronomical Transient         | Formal TNS report type for photometric discoveries (before spectroscopic confirmation)                     |
+| **CV**     | Cataclysmic Variable           | Binary star system with mass transfer; common contaminant in transient searches                            |
+| **FRB**    | Fast Radio Burst               | Millisecond-duration radio transient; TNS now covers these                                                 |
+| **GW**     | Gravitational Wave             | Detected by LIGO/Virgo; LVK events tracked on TNS                                                          |
+| **KN**     | Kilonova                       | Optical transient from neutron star merger; Fink has a kilonova science module                             |
+| **SN**     | Supernova                      | Stellar explosion; plural: SNe                                                                             |
+| **SN Ia**  | Type Ia Supernova              | Thermonuclear SN from white dwarf; used as standard candles; primary target of Fink EarlySNIa              |
+| **SN IIP** | Type IIP Supernova             | Core-collapse SN with hydrogen envelope and plateau lightcurve; e.g. SN 2024jlf (BTSbot-nearby)            |
+| **SLSN**   | Superluminous Supernova        | 10–100× brighter than normal SNe; hydrogen-poor variant = SLSN-I; primary target of NEEDLE and NOMAI       |
+| **SLSN-I** | Superluminous Supernova Type I | Hydrogen-poor SLSN; targeted by NEEDLE classifier                                                          |
+| **TDE**    | Tidal Disruption Event         | Star torn apart by a supermassive black hole; rare, luminous flare; targeted by NEEDLE and Fink TDE module |
 
 ---
 

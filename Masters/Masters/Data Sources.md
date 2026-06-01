@@ -29,6 +29,45 @@ BTSbot training set  ──┘         ALeRCE   ──┘            │
 
 ---
 
+## 🔎 Source Map: Rubin vs LSST vs ZTF vs Brokers
+
+The project uses several different kinds of "sources". They are not interchangeable.
+
+### Observatories, Surveys, and Streams
+
+| Name | What it is | What it gives us | What it does **not** give us | Role in this project |
+|---|---|---|---|---|
+| **Rubin Observatory / VRO** | The physical telescope facility in Chile | Images of the sky using the LSST Camera | Spectra; final transient labels by itself | Future observing facility behind LSST |
+| **LSST** | The 10-year survey run by Rubin | Public alert packets, photometric measurements, image cutouts, long time-baseline light curves | Spectroscopic classifications | Future live alert stream for the classifier |
+| **ZTF** | Existing Palomar time-domain survey | Mature public alerts, light curves, stamps, known broker support, many classified transients | Future LSST-scale depth/volume | Best starting point for training and pipeline development |
+| **ZTF BTS** | Spectroscopic follow-up catalog from ZTF | Confirmed transient labels, especially common SNe negatives | Full alert-broker feature coverage for every object | Primary labelled training set |
+
+### Brokers
+
+Brokers are not telescopes. They receive alert streams from surveys such as ZTF or LSST, enrich the alerts, classify them, and expose APIs/portals.
+
+| Broker | Input stream now / target | What we use | Notes |
+|---|---|---|---|
+| **ANTARES** | ZTF now; Rubin/LSST official broker | Live filtering, light-curve features, anomaly tags, thumbnails | Best target for the real-time filter architecture |
+| **ALeRCE** | ZTF now; Rubin/LSST official broker | Classifier probabilities, light curves, crossmatches | Useful independent broker score |
+| **Lasair** | ZTF now; Rubin/LSST official broker | NEEDLE SLSN/TDE candidate tables, host features | Requires account/API token |
+| **Fink** | ZTF now; Rubin/LSST official broker | SN Ia, anomaly, SLSN/TDE-related scores where exposed | Some useful modules may not be exposed as simple public columns yet |
+
+### Archives and Label Sources
+
+| Source          | What it is                                     | What we use it for                                                     |
+| --------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| **TNS**         | Official transient reporting and naming system | Primary labels, AT report target, later validation                     |
+| **WISeREP**     | Public spectroscopy archive                    | Verify classifications and retrieve spectra                            |
+| **OTTER**       | TDE-focused multiwavelength repository         | Positive TDE examples and metadata                                     |
+| **4MOST/TiDES** | Spectroscopic follow-up programme              | Future LSST-era confirmations, likely flowing back through TNS/WISeREP |
+
+### Practical Rule
+
+Use **ZTF + TNS/BTS/OTTER/WISeREP first** to build a labelled model now. Use **Rubin/LSST through brokers later** as the live discovery stream. Do not write "Rubin data" without saying whether you mean public alerts, broker-enriched alerts, images/catalogs, or spectroscopic labels.
+
+---
+
 ## 🏷️ Part 1: Training Data (Labels + Ground Truth)
 
 These sources give us confirmed, labelled objects — the ground truth used to train and evaluate the model.
